@@ -1,4 +1,4 @@
-const API_KEY = "goldapi-9ge7smn0f0q9d-io"; // 👈 Replace with your real key
+const API_KEY = "goldapi-9ge7smn0f0q9d-io";
 const BASE_URL = "https://www.goldapi.io/api";
 
 export interface MetalData {
@@ -9,13 +9,11 @@ export interface MetalData {
   quality: string;
   timestamp: string;
   fullDate: string;
-  // Extra fields from GoldAPI
   ask: number;
   bid: number;
 }
 
 export const fetchMetalData = async (symbol: string): Promise<MetalData> => {
-  // Map our display symbols to GoldAPI's codes
   const metalMapping: Record<string, string> = {
     GOLD: "XAU",
     SILVER: "XAG",
@@ -39,13 +37,11 @@ export const fetchMetalData = async (symbol: string): Promise<MetalData> => {
     }
 
     const json = await response.json();
-
-    // Map GoldAPI response to our app's MetalData interface
     return {
       name: symbol.charAt(0) + symbol.slice(1).toLowerCase(),
       symbol: symbol,
       price: json.price,
-      prev_close: json.prev_close_price || json.price, // Fallback if not provided
+      prev_close: json.prev_close_price || json.price,
       quality: symbol === "GOLD" ? "24K" : "Pure",
       ask: json.ask,
       bid: json.bid,

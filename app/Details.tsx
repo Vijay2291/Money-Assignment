@@ -1,11 +1,11 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import React from "react";
 import {
-    Dimensions,
-    StyleSheet,
-    Text,
-    useColorScheme,
-    View,
+  Dimensions,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
 } from "react-native";
 import { LineChart } from "react-native-chart-kit";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -16,23 +16,20 @@ export default function DetailsScreen() {
   const isDark = useColorScheme() === "dark";
   const screenWidth = Dimensions.get("window").width;
 
-  // Currency Formatter for INR
   const format = (val: number) =>
     new Intl.NumberFormat("en-IN", {
       style: "currency",
       currency: "INR",
-      maximumFractionDigits: 0, // Keeps UI clean
+      maximumFractionDigits: 0,
     }).format(val);
 
-  // Y-Axis Label Formatter (Fixes the overlapping/invisible numbers)
   const formatYLabel = (value: string) => {
     const num = parseFloat(value);
-    if (num >= 100000) return `${(num / 100000).toFixed(1)}L`; // Lakhs
-    if (num >= 1000) return `${(num / 1000).toFixed(0)}k`; // Thousands
+    if (num >= 100000) return `${(num / 100000).toFixed(1)}L`;
+    if (num >= 1000) return `${(num / 1000).toFixed(0)}k`;
     return value;
   };
 
-  // Generate Unique Trend based on metal name for visual variety
   const generateTrend = (price: number, name: string) => {
     const seed = name.length;
     return [
@@ -46,23 +43,19 @@ export default function DetailsScreen() {
   };
 
   const trendData = generateTrend(data.price, data.name);
-
-  // Determine Chart Color based on Metal
   const getChartColor = () => {
     if (data.name.toLowerCase().includes("gold")) return "#FFD700";
     if (data.name.toLowerCase().includes("silver")) return "#C0C0C0";
-    return "#28A745"; // Default Green
+    return "#28A745";
   };
 
   return (
     <SafeAreaView style={[styles.container, isDark && styles.containerDark]}>
       <Stack.Screen options={{ title: `${data.name} Performance` }} />
-
       <View style={styles.content}>
         <Text style={[styles.header, isDark && styles.textWhite]}>
           {data.name} Market Trend
         </Text>
-
         <View style={styles.chartContainer}>
           <LineChart
             data={{
@@ -156,7 +149,7 @@ const styles = StyleSheet.create({
   chartStyle: {
     marginVertical: 8,
     borderRadius: 16,
-    paddingRight: 50, // Necessary to prevent Y-axis labels from being cut off
+    paddingRight: 50,
   },
   box: {
     backgroundColor: "#F8F9FA",
